@@ -23,7 +23,7 @@ Before the lab starts, please try to find time to:
    - When we do that, only front-facing triangles will be rasterized and rendered, which will solve our issues.
 3. Back-face culling is usually not sufficient for correctness though. Lets draw another cube behind the one we already have, to see the problem.
 
-   - Copy the section "Draw cube near" to create a "Draw cube far" and put that at the end of `update`
+   - Copy the section "Draw cube near" to create a "Draw cube far" and put that just before `pygame.display.flip()`
    - Add a translation of -20 in z to the mModel matrix as the last transformation beeing applies. Also change the rotation speed of the far cube by updating the factors in the `MakeRotation` arguments
    - Again it wrongly appears in front. We now have front-facing surfaces that obsure other front-facing surfaces, and we're back to relaying on the order in which the primitives are beeing drawn. To solve this once and for all, we also need a `z-buffer`
    - If you want to convince yourself that the current behaviour is order dependent, try moving the drawing of the far cube before the near cube. But be sure to move it back afterward again so that we can see the effect of depth testing later.
@@ -35,16 +35,14 @@ Before the lab starts, please try to find time to:
 ## 2. FRAGMENT SHADER - Code along
 
 1. Start over with `lab4-2-start.py`.
-2. Examine the `setupSquare` function in `meshes.py`. Each vertex has an extra 2d-coordinate attribute. Take some minutes and try to figure out how they are layed out, and what the purpose of those coordinates are. Remember that they are vertex attributes, and will thus be interpolated for each pixel in the square.
+2. Examine the `setupSquare` function in `meshes.py`. Each vertex has an extra 2d-coordinate attribute. Take some minutes and try to figure out how they are laid out, and what the purpose of those coordinates are. Remember that they are vertex attributes, and will thus be interpolated for each pixel in the square.
 3. Before we can use the so called `uv` coordinates, we need to pass them through the pipeline. Start in the vertex-shader.
 4. In the fragment-shader, declare the corresponding input and use it as the red- and green components of the color for now.
 5. Now we have a coordinate system that is fixed on the surface. No matter how we animate or orient the surface, the uv-coordinates will be locked in place on the surface. Let's add some animation to the plane to show this.
 
-   1. Add a mModel matrix in the update function and animate a rotation around one of the axis using `math.sine` and `time` as a parameter. For instance:
+   1. Add a rotation to the mModel matrix in the update loop, and animate using `math.sin` and `time` as a parameter to get a periodic, repeating animation. For instance:
 
       `mModel = Matrix.makeRotationY(math.sin(time) * math.pi / 4)`
-
-   2. Make sure to pass the `mModel` matrix to the shader program using the uniform.
 
 6. With the uv-coordinates we can now procedurally define how the surface should look. glsl provides a plethoria of interesting functions that we can use. Some examples:
 
