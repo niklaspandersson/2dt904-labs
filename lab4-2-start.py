@@ -25,6 +25,8 @@ def main():
         [512, 512], pygame.DOUBLEBUF | pygame.OPENGL, vsync=1)
     pygame.display.set_caption("2DT904 - Fragment shaders")
 
+
+    # Lab specific stup
     program = Program(vsCode, fsCode)
     program.use()
     drawCount = setupSquare(program.programId, 2)
@@ -33,13 +35,16 @@ def main():
     invCameraPos = Matrix.makeTranslation(0, 0, -2.5)
     mProjView = projection @ invCameraPos
     program.setUniformMat4('mProjView', mProjView)
-    
+
+
+    # Main loop setup
     clock = pygame.time.Clock()
     clock.tick(60)
     time = 0
-
     running = True
     pause = False
+
+    # Main loop
     while running:
         # Handle events
         for event in pygame.event.get():
@@ -53,11 +58,13 @@ def main():
         if not pause:
             time += dt
 
+            # Lab specific render code
             glClear(GL_COLOR_BUFFER_BIT)
             mModel = Matrix.makeIdentity()
             mModel = Matrix.makeRotationY(math.sin(time)*math.pi/4)
             program.setUniformMat4('mModel', mModel)
             glDrawArrays(GL_TRIANGLES, 0, drawCount)
+            
             pygame.display.flip()
 
     pygame.quit()
