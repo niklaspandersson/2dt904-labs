@@ -146,3 +146,34 @@ def setupCube(programId, sideLength=2):
         glEnableVertexAttribArray(normalAttrLocation)
 
     return len(positionData) // 3
+
+
+def load(programId, path):
+
+    posAttrLocation = glGetAttribLocation(programId, "position")
+    normalAttrLocation = glGetAttribLocation(programId, "vertexNormal")
+
+    vao = glGenVertexArrays(1)
+    glBindVertexArray(vao)
+
+    vertexdata = np.loadtxt(
+        path + "-vertices.txt").ravel().astype(np.float32)
+    indices = np.loadtxt(path + "-indices.txt").ravel().astype(np.uint16)
+
+    indexBuffer = glGenBuffers(1)
+    glBindBuffer(GL_ELEMENT_ARRAY_BUFFER, indexBuffer)
+    glBufferData(GL_ELEMENT_ARRAY_BUFFER, indices, GL_STATIC_DRAW)
+
+    vertexBuffer = glGenBuffers(1)
+    glBindBuffer(GL_ARRAY_BUFFER, vertexBuffer)
+    glBufferData(GL_ARRAY_BUFFER, vertexdata, GL_STATIC_DRAW)
+    glVertexAttribPointer(posAttrLocation, 3, GL_FLOAT,
+                          False, 8 * 4, c_void_p(0))
+    glEnableVertexAttribArray(posAttrLocation)
+
+    if (normalAttrLocation != -1):
+        glVertexAttribPointer(normalAttrLocation, 3, GL_FLOAT,
+                              False, 8 * 4, c_void_p(3*4))
+        glEnableVertexAttribArray(normalAttrLocation)
+
+    return len(indices)

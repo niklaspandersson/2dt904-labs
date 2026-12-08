@@ -49,6 +49,10 @@ class Program(object):
         ref = glGetUniformLocation(self.programId, name)
         glUniform1f(ref, value)
 
+    def setUniformVec3(self, name, value):
+        ref = glGetUniformLocation(self.programId, name)
+        glUniform3fv(ref, 1, np.array(value, dtype=np.float32))
+
     def setUniformVec4(self, name, value):
         ref = glGetUniformLocation(self.programId, name)
         glUniform4fv(ref, 1, np.array(value, dtype=np.float32))
